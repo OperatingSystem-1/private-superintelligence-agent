@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "si.privatesuperintelligence/private-superintelligence",
   "title": "Private SuperIntelligence",
-  "description": "Private SuperIntelligence by Mitosis Labs: define the term, see privacy layers, join the waitlist.",
-  "version": "0.1.1",
+  "description": "Private AI by Mitosis Labs: assess AI exposure, inspect privacy layers, pricing and join.",
+  "version": "0.1.2",
   "websiteUrl": "https://privatesuperintelligence.si",
   "repository": {
     "url": "https://github.com/OperatingSystem-1/private-superintelligence-agent",

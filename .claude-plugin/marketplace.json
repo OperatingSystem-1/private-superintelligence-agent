@@ -1,15 +1,15 @@
 {
   "name": "private-superintelligence",
   "owner": { "name": "Mitosis Labs", "email": "hello@mitosislabs.ai", "url": "https://mitosislabs.ai" },
-  "metadata": { "description": "Private SuperIntelligence plugin: define private superintelligence and work with the Mitosis Labs AI concierge over MCP.", "version": "0.1.1" },
+  "metadata": { "description": "Private SuperIntelligence plugin: define private superintelligence, assess AI data exposure and connect to Mitosis Labs over MCP.", "version": "0.1.2" },
   "plugins": [
     {
       "name": "private-superintelligence",
       "source": "./",
-      "description": "Skills and MCP server for Private SuperIntelligence: definition, privacy layers, site search and consent-gated waitlist registration.",
+      "description": "Skills and MCP server for Private SuperIntelligence: AI data exposure check, definition, privacy layers, pricing, site search and consent-gated waitlist registration.",
       "homepage": "https://privatesuperintelligence.si",
       "category": "productivity",
-      "keywords": ["private superintelligence", "privacy", "mcp", "skills"]
+      "keywords": ["private superintelligence", "private ai", "family offices", "venture capital", "privacy", "mcp", "skills"]
     }
   ]
 }
