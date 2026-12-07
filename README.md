@@ -63,7 +63,7 @@ Errors throw `PrivateSuperIntelligenceError` with the API's `code`, `hint` and f
 - [`skills/register-interest`](skills/register-interest/SKILL.md)
 - [`plugin.json`](plugin.json) ([Agent Plugins](https://agent-plugins.org/specification)), [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) (Claude Code), [`mcp.json`](mcp.json)
 
-Install the skills with `npx skills add OperatingSystem-1/private-superintelligence-agent`.
+Install the official skills from [skills.sh/OperatingSystem-1/private-superintelligence-agent](https://skills.sh/OperatingSystem-1/private-superintelligence-agent) with `npx skills add OperatingSystem-1/private-superintelligence-agent`.
 
 Claude Code: `/plugin marketplace add OperatingSystem-1/private-superintelligence-agent`, then `/plugin install private-superintelligence@private-superintelligence`.
 
@@ -72,13 +72,19 @@ Gemini CLI: `gemini extensions install https://github.com/OperatingSystem-1/priv
 ## Links
 
 - Site: https://privatesuperintelligence.si
+- Personal SuperIntelligence: https://privatesuperintelligence.si/personal-superintelligence/
 - Pricing & engagements: https://privatesuperintelligence.si/pricing/
 - Security architecture: https://privatesuperintelligence.si/security/
 - Cortex memory engine: https://privatesuperintelligence.si/cortex/
 - AI data exposure check: https://privatesuperintelligence.si/ai-data-exposure-check/
 - Verticals: [Family offices](https://privatesuperintelligence.si/family-offices/) · [Venture capital](https://privatesuperintelligence.si/venture-capital/) · [Private equity](https://privatesuperintelligence.si/private-equity/) · [Wealth management](https://privatesuperintelligence.si/wealth-management/) · [Law firms](https://privatesuperintelligence.si/law-firms/) · [CPA firms](https://privatesuperintelligence.si/cpa-firms/) · [Enterprises](https://privatesuperintelligence.si/enterprise/)
-- Developer guide: https://privatesuperintelligence.si/developers/
-- OpenAPI: https://privatesuperintelligence.si/openapi.json
+- Developer hub: https://privatesuperintelligence.si/developers/
+- REST API docs: https://privatesuperintelligence.si/developers/api/
+- MCP server, SDK & CLI docs: https://privatesuperintelligence.si/developers/mcp/
+- API versioning & deprecation policy: https://privatesuperintelligence.si/developers/deprecation/
+- Live sandbox: https://privatesuperintelligence.si/sandbox
+- OpenAPI 3.1: https://privatesuperintelligence.si/openapi.json
+- Official skills.sh listing: https://skills.sh/OperatingSystem-1/private-superintelligence-agent
 - llms.txt: https://privatesuperintelligence.si/llms.txt
 - Contact: hello@mitosislabs.ai
 
