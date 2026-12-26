@@ -2,6 +2,7 @@
 // psi: command-line access to Private SuperIntelligence.
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
+import { isAgentOpsCommand, runAgentOpsCommand } from './agent-ops.js';
 import { PrivateSuperIntelligence, PrivateSuperIntelligenceError, type RevenueBand } from './client.js';
 import { runStdioBridge } from './mcp.js';
 
@@ -19,14 +20,25 @@ Usage
                             Join the waitlist (asks for confirmation unless --yes)
   psi mcp                   Run a stdio MCP server bridged to the remote one
 
+Agent operations (failover-aware primary + AWS EC2)
+  psi status                Show active host (primary box or AWS EC2 failover)
+  psi ssh [opts] [cmd...]   SSH into your agent's active host (-H for hermes, --test, --failover)
+  psi vnc [opts]            Open your agent's desktop (Apple Screen Sharing or tunneled noVNC)
+  psi vpn / psi screen      Aliases for psi vnc (--test, --status, --url, --stop)
+
 Options
   --json                    Print raw JSON
   --base-url <url>          API base (default https://privatesuperintelligence.si/api/v1)
   -h, --help                Show this help
 
-Docs: https://privatesuperintelligence.si/developers/`;
+Docs: https://privatesuperintelligence.si/developers/mcp/`;
 
 async function main(argv: string[]) {
+  if (isAgentOpsCommand(argv[0])) {
+    const code = await runAgentOpsCommand(argv);
+    if (code !== 0) process.exitCode = code;
+    return;
+  }
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: {
     json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' }, 'base-url': { type: 'string' },
     email: { type: 'string' }, title: { type: 'string' }, revenue: { type: 'string' },

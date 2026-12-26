@@ -25,7 +25,10 @@ Tools: `get_service_overview`, `get_privacy_layers`, `get_benchmarks`, `get_ai_e
 ## CLI
 
 ```bash
-npx private-superintelligence define       # or install globally and run `psi define`
+npm install -g private-superintelligence   # installs `psi` and `private-superintelligence`
+# or run without installing:
+npx private-superintelligence define
+
 psi about
 psi layers
 psi search "zero retention"
@@ -33,6 +36,38 @@ psi register --email cio@example.com --title "Chief Investment Officer" --revenu
 ```
 
 `psi register` shows the details and asks before it sends anything. `--dry-run` validates without sending.
+
+### Failover-aware agent access (`status`, `ssh`, `vnc` / `vpn`)
+
+For members running a primary box (such as a Mac mini) with automatic AWS EC2 failover registered in PSI MCP (`agent.failover`), `psi` automatically routes to whichever host is live:
+
+```bash
+psi status                        # show primary reachability + active EC2 failover IP/instance
+psi ssh                           # SSH into active host (primary if up, else EC2 failover)
+psi ssh -H                        # land directly as the hermes agent user on EC2 failover
+psi ssh --test                    # verify TCP 22, SSH key auth, exit codes, and agent services
+psi vnc                           # open desktop (Apple Screen Sharing on primary, or tunneled noVNC on EC2)
+psi vpn --test                    # alias for `psi vnc --test` (verifies remote bridge + SSH tunnel + HTTP 200)
+psi vnc --stop                    # close local SSH VNC tunnel
+```
+
+On AWS EC2 failover instances, `psi vnc` starts a loopback-only TigerVNC + noVNC bridge (`127.0.0.1:5901 -> 127.0.0.1:6080`, zero public VNC ports exposed) and tunnels it over SSH (`127.0.0.1:6081`).
+
+Configure local defaults in `~/.psi/cli.json` (or via `PSI_TOKEN`, `PSI_PROJECT_ID`, `PSI_AGENT_NAME`, `PSI_PRIMARY_LAN`, `PSI_PRIMARY_TS`, `PSI_PRIMARY_USER`, `PSI_PRIMARY_KEY`, `PSI_FAILOVER_KEY`):
+
+```json
+{
+  "agent": "Jared",
+  "projectId": "sp_...",
+  "primaryLan": "192.168.1.50",
+  "primaryTs": "my-mini.tailnet.ts.net",
+  "primaryUser": "agent",
+  "primaryKey": "~/.ssh/primary_ed25519",
+  "failoverKey": "~/.ssh/failover.pem"
+}
+```
+
+Active failover targets are resolved automatically from PSI MCP (`https://app.privatesuperintelligence.si/mcp`) using `PSI_TOKEN` or `~/.psi/dev-token`, with optional AWS EC2 tag lookup fallback (`tag:psi-failover=true`).
 
 ## SDK
 
