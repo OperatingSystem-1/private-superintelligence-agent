@@ -1,6 +1,6 @@
 {
   "name": "private-superintelligence",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official SDK, CLI and MCP bridge for Private SuperIntelligence, the private AI concierge from Mitosis Labs. Define private superintelligence, read the privacy layers and register interest.",
   "keywords": ["private superintelligence", "private-superintelligence", "superintelligence", "private ai", "ai concierge", "mcp", "model context protocol", "agent skills", "family office", "zero data retention", "mitosis labs"],
   "homepage": "https://privatesuperintelligence.si",
